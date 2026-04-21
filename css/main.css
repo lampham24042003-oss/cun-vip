@@ -1,0 +1,883 @@
+/* ============================================================
+   CÚN VIP – DESIGN SYSTEM
+   Main CSS: tokens, resets, layout, animations, components
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap');
+
+/* ─── CSS VARIABLES ─────────────────────────────────────── */
+:root {
+  /* Background & Surface */
+  --bg-sky:         hsl(210, 80%, 92%);
+  --bg-cream:       hsl(38, 100%, 95%);
+  --bg-ground:      hsl(120, 40%, 70%);
+  --surface-card:   hsla(0, 0%, 100%, 0.72);
+  --surface-glass:  hsla(255, 60%, 98%, 0.65);
+  --surface-warm:   hsl(38, 100%, 97%);
+
+  /* Breed Colors */
+  --pom-primary:    hsl(28, 95%, 72%);
+  --pom-light:      hsl(28, 100%, 90%);
+  --pom-dark:       hsl(22, 80%, 48%);
+  --shiba-primary:  hsl(18, 85%, 60%);
+  --shiba-light:    hsl(22, 100%, 88%);
+  --shiba-dark:     hsl(14, 72%, 40%);
+  --corgi-primary:  hsl(42, 96%, 65%);
+  --corgi-light:    hsl(44, 100%, 88%);
+  --corgi-dark:     hsl(36, 88%, 45%);
+
+  /* Accent */
+  --accent-pink:    hsl(340, 90%, 70%);
+  --accent-mint:    hsl(162, 58%, 60%);
+  --accent-lavender:hsl(270, 65%, 72%);
+  --accent-peach:   hsl(20, 100%, 78%);
+  --accent-sky:     hsl(200, 90%, 70%);
+
+  /* Status Colors */
+  --stat-green:     hsl(142, 60%, 50%);
+  --stat-yellow:    hsl(48, 95%, 55%);
+  --stat-orange:    hsl(28, 95%, 60%);
+  --stat-red:       hsl(0, 80%, 60%);
+  --stat-blue:      hsl(210, 85%, 60%);
+  --stat-purple:    hsl(270, 70%, 65%);
+
+  /* Text */
+  --text-dark:      hsl(250, 25%, 18%);
+  --text-medium:    hsl(250, 15%, 45%);
+  --text-light:     hsl(250, 10%, 65%);
+  --text-white:     hsl(0, 0%, 99%);
+
+  /* UI */
+  --border-soft:    hsla(250, 30%, 70%, 0.18);
+  --shadow-soft:    0 4px 20px hsla(250, 40%, 30%, 0.10);
+  --shadow-card:    0 8px 32px hsla(250, 40%, 30%, 0.14);
+  --shadow-float:   0 16px 48px hsla(250, 40%, 30%, 0.20);
+  --radius-sm:      10px;
+  --radius-md:      18px;
+  --radius-lg:      28px;
+  --radius-xl:      40px;
+  --radius-pill:    999px;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+
+  /* Transitions */
+  --ease-bounce:  cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth:  cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring:  cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --dur-fast:  150ms;
+  --dur-mid:   300ms;
+  --dur-slow:  600ms;
+}
+
+/* ─── RESET ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg-cream);
+  color: var(--text-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+button { font-family: inherit; cursor: pointer; border: none; }
+input  { font-family: inherit; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+
+/* ─── SCROLLBAR ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--accent-lavender); border-radius: var(--radius-pill); }
+
+/* ─── TYPOGRAPHY ─────────────────────────────────────────── */
+.text-xs   { font-size: 11px; }
+.text-sm   { font-size: 13px; }
+.text-base { font-size: 15px; }
+.text-md   { font-size: 17px; }
+.text-lg   { font-size: 20px; }
+.text-xl   { font-size: 24px; }
+.text-2xl  { font-size: 30px; }
+.text-3xl  { font-size: 38px; }
+.fw-400 { font-weight: 400; }
+.fw-600 { font-weight: 600; }
+.fw-700 { font-weight: 700; }
+.fw-800 { font-weight: 800; }
+.fw-900 { font-weight: 900; }
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-pink), var(--accent-lavender));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-warm {
+  background: linear-gradient(135deg, var(--pom-primary), var(--accent-pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── LAYOUT ─────────────────────────────────────────────── */
+.game-wrapper {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-cream);
+  overflow: hidden;
+}
+
+/* ─── SCENE: DOG HOUSE ───────────────────────────────────── */
+.scene {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: linear-gradient(180deg,
+    hsl(210, 80%, 88%) 0%,
+    hsl(200, 70%, 83%) 35%,
+    hsl(180, 50%, 76%) 60%,
+    hsl(120, 45%, 68%) 75%,
+    hsl(116, 42%, 58%) 100%);
+}
+
+/* Sky decoration */
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 180px 90px at 20% 18%, hsla(0,0%,100%,0.70) 0%, transparent 80%),
+    radial-gradient(ellipse 130px 60px at 55% 12%, hsla(0,0%,100%,0.55) 0%, transparent 80%),
+    radial-gradient(ellipse 100px 50px at 80% 20%, hsla(0,0%,100%,0.45) 0%, transparent 80%);
+  pointer-events: none;
+}
+
+/* Sun */
+.scene::after {
+  content: "☀️";
+  position: absolute;
+  top: 14px; right: 20px;
+  font-size: 32px;
+  animation: sunPulse 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px hsla(48,100%,70%,0.6));
+}
+
+/* Ground */
+.ground {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 28%;
+  background: linear-gradient(180deg, hsl(116,42%,58%) 0%, hsl(116,38%,46%) 100%);
+  border-radius: 60% 60% 0 0 / 30px 30px 0 0;
+}
+.ground::before {
+  content: "";
+  position: absolute;
+  top: -8px; left: 0; right: 0;
+  height: 20px;
+  background: hsl(120,38%,52%);
+  border-radius: inherit;
+}
+
+/* House structure */
+.house {
+  position: absolute;
+  bottom: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 88%;
+}
+.house-body {
+  background: hsl(30, 80%, 88%);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: var(--space-md);
+  box-shadow: var(--shadow-float),
+              inset 0 0 0 2px hsla(30,60%,60%,0.15);
+  min-height: 220px;
+  position: relative;
+}
+.house-roof {
+  width: 108%;
+  margin-left: -4%;
+  height: 70px;
+  background: linear-gradient(135deg, hsl(0, 65%, 60%), hsl(350, 60%, 52%));
+  clip-path: polygon(0% 100%, 50% 0%, 100% 100%);
+  filter: drop-shadow(0 4px 12px hsla(0,60%,40%,0.35));
+}
+.house-door {
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 52px; height: 64px;
+  background: linear-gradient(180deg, hsl(22,70%,35%), hsl(22,60%,28%));
+  border-radius: 30px 30px 0 0;
+  box-shadow: inset 0 0 0 3px hsla(0,0%,0%,0.15);
+}
+.house-door::after {
+  content: "";
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-30%, -50%);
+  width: 7px; height: 7px;
+  background: hsl(48,90%,70%);
+  border-radius: 50%;
+  box-shadow: 0 0 4px hsla(48,90%,70%,0.8);
+}
+
+/* ─── DOG SLOTS ──────────────────────────────────────────── */
+.dogs-container {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 100%;
+  pointer-events: none;
+}
+
+.dog-slot {
+  position: absolute;
+  bottom: 24%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: all;
+  cursor: pointer;
+  transition: transform var(--dur-mid) var(--ease-bounce);
+}
+.dog-slot:active { transform: scale(0.95) translateY(-2px) !important; }
+
+.dog-slot[data-slot="0"] { left: 10%; }
+.dog-slot[data-slot="1"] { left: 50%; transform: translateX(-50%); }
+.dog-slot[data-slot="2"] { right: 10%; }
+
+/* Name tag floating above dog */
+.dog-name-tag {
+  background: hsla(255, 60%, 98%, 0.90);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-pill);
+  padding: 3px 10px 3px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-dark);
+  white-space: nowrap;
+  margin-bottom: 4px;
+  box-shadow: var(--shadow-soft);
+  animation: floatName 3s ease-in-out infinite;
+  display: flex; align-items: center; gap: 4px;
+}
+.dog-name-tag .lvl-badge {
+  background: var(--accent-lavender);
+  color: white;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: var(--radius-pill);
+}
+
+/* ─── DOG CHARACTER (CSS ART) ────────────────────────────── */
+.dog-character {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform var(--dur-mid) var(--ease-bounce);
+}
+
+/* --- DOG BODY BASE --- */
+.dog-body {
+  position: relative;
+  width: 64px; height: 48px;
+  border-radius: 40% 40% 50% 50%;
+  box-shadow: inset -4px -4px 8px rgba(0,0,0,0.10);
+}
+.dog-head {
+  position: absolute;
+  top: -30px; left: 50%;
+  transform: translateX(-50%);
+  width: 44px; height: 38px;
+  border-radius: 50% 50% 45% 45%;
+  box-shadow: inset -3px -3px 6px rgba(0,0,0,0.10);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 4px;
+}
+.dog-snout {
+  width: 22px; height: 14px;
+  border-radius: 40%;
+  background: inherit;
+  filter: brightness(0.88);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 1px;
+}
+.dog-nose {
+  width: 10px; height: 6px;
+  background: hsl(250,30%,20%);
+  border-radius: 50%;
+}
+.dog-mouth {
+  width: 12px; height: 6px;
+  border-bottom: 2px solid hsl(250,30%,28%);
+  border-radius: 0 0 50% 50%;
+}
+
+/* Ear base */
+.dog-ear {
+  position: absolute;
+  top: -8px;
+  width: 16px; height: 20px;
+}
+.dog-ear.left  { left: 3px; }
+.dog-ear.right { right: 3px; }
+
+/* Eyes */
+.dog-eye {
+  position: absolute;
+  top: 10px;
+  width: 10px; height: 10px;
+  background: hsl(250,40%,12%);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.dog-eye::after {
+  content: "";
+  width: 3px; height: 3px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 1px; left: 1px;
+}
+.dog-eye.left  { left: 7px; }
+.dog-eye.right { right: 7px; }
+
+/* Tail */
+.dog-tail {
+  position: absolute;
+  right: -14px; bottom: 10px;
+  width: 18px; height: 10px;
+  border-radius: 50%;
+  transform-origin: left center;
+}
+
+/* Legs */
+.dog-legs {
+  display: flex; gap: 8px;
+  margin-top: 2px;
+}
+.dog-leg {
+  width: 10px; height: 16px;
+  border-radius: 40% 40% 50% 50%;
+}
+
+/* ─── POMERANIAN ─────────────────────────────────────────── */
+.dog-pom .dog-body  { background: hsl(30, 85%, 82%); width: 56px; height: 42px; }
+.dog-pom .dog-head  { background: hsl(30, 85%, 82%); width: 40px; height: 36px; top: -26px; }
+.dog-pom .dog-snout { background: hsl(30, 85%, 75%); }
+.dog-pom .dog-ear   { background: hsl(30, 85%, 82%); border-radius: 40% 40% 0 0; width: 14px; height: 18px; }
+.dog-pom .dog-tail  { background: hsl(30, 80%, 75%); width: 22px; height: 22px; border-radius: 50%; right: -16px; bottom: 6px; animation: tailWagPom 0.5s ease-in-out infinite alternate; }
+.dog-pom .dog-leg   { background: hsl(30, 80%, 75%); height: 12px; }
+/* Fluffy ring around pom */
+.dog-pom .dog-body::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, hsl(30,90%,86%) 60%, transparent 100%);
+  z-index: -1;
+  animation: fluffPulse 2s ease-in-out infinite;
+}
+
+/* ─── SHIBA ──────────────────────────────────────────────── */
+.dog-shiba .dog-body  { background: hsl(20, 80%, 68%); width: 68px; }
+.dog-shiba .dog-head  { background: hsl(20, 80%, 68%); width: 48px; height: 40px; }
+.dog-shiba .dog-snout { background: hsl(28, 80%, 82%); width: 26px; }
+.dog-shiba .dog-ear   { background: hsl(20, 70%, 58%); border-radius: 20% 80% 0 0; width: 18px; height: 22px; }
+.dog-shiba .dog-tail  { background: hsl(20, 75%, 60%); width: 20px; height: 8px; border-radius: 50%; transform: rotate(-25deg); animation: tailWagShiba 0.8s ease-in-out infinite alternate; }
+.dog-shiba .dog-leg   { background: hsl(20, 75%, 60%); }
+
+/* ─── CORGI ──────────────────────────────────────────────── */
+.dog-corgi .dog-body  { background: hsl(35, 90%, 74%); width: 76px; height: 36px; }
+.dog-corgi .dog-head  { background: hsl(35, 90%, 74%); width: 52px; height: 40px; top: -28px; }
+.dog-corgi .dog-snout { background: hsl(35, 85%, 84%); width: 28px; }
+.dog-corgi .dog-ear   { background: hsl(35, 80%, 62%); border-radius: 0 80% 0 0; width: 20px; height: 26px; transform: rotate(-8deg); }
+.dog-corgi .dog-ear.right { transform: rotate(8deg); }
+.dog-corgi .dog-tail  { background: hsl(35, 85%, 66%); width: 14px; height: 14px; border-radius: 50%; animation: tailWagCorgi 0.4s ease-in-out infinite alternate; }
+.dog-corgi .dog-leg   { background: hsl(35, 80%, 64%); height: 10px; }
+
+/* ─── DOG ANIMATION STATES ───────────────────────────────── */
+.dog-character.state-idle    { animation: dogIdle 2.5s ease-in-out infinite; }
+.dog-character.state-happy   { animation: dogHappy 0.4s ease-in-out 3; }
+.dog-character.state-eating  { animation: dogEat 0.6s ease-in-out infinite; }
+.dog-character.state-sleeping { opacity: 0.85; animation: dogSleep 4s ease-in-out infinite; }
+.dog-character.state-sad     { animation: dogSad 2s ease-in-out infinite; }
+.dog-character.state-excited { animation: dogExcited 0.3s ease-in-out infinite; }
+
+/* ─── BOTTOM NAV ─────────────────────────────────────────── */
+.bottom-nav {
+  position: sticky;
+  bottom: 0;
+  background: hsla(255, 60%, 98%, 0.88);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-top: 1.5px solid var(--border-soft);
+  display: flex;
+  align-items: stretch;
+  padding: 0 8px;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-shadow: 0 -8px 32px hsla(250, 40%, 30%, 0.10);
+  z-index: 100;
+}
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 10px 4px 12px;
+  border-radius: var(--radius-md);
+  margin: 6px 2px;
+  cursor: pointer;
+  transition: all var(--dur-mid) var(--ease-bounce);
+  position: relative;
+  border: none;
+  background: transparent;
+  color: var(--text-light);
+}
+.nav-item:hover { background: hsla(270, 50%, 95%, 0.7); color: var(--text-dark); }
+.nav-item.active {
+  background: linear-gradient(135deg, var(--accent-lavender), var(--accent-pink));
+  color: white;
+  box-shadow: 0 4px 16px hsla(270, 60%, 60%, 0.35);
+}
+.nav-item .nav-icon { font-size: 22px; line-height: 1; transition: transform var(--dur-mid) var(--ease-bounce); }
+.nav-item:hover .nav-icon { transform: scale(1.15) translateY(-2px); }
+.nav-item.active .nav-icon { transform: scale(1.1); }
+.nav-item .nav-label { font-size: 10px; font-weight: 700; letter-spacing: 0.2px; }
+
+/* ─── TOP BAR ────────────────────────────────────────────── */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: hsla(255, 60%, 98%, 0.82);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border-bottom: 1.5px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  padding: 10px var(--space-md);
+  gap: var(--space-sm);
+}
+.top-bar .game-title {
+  font-size: 20px;
+  font-weight: 900;
+  flex: 1;
+}
+.coin-badge {
+  display: flex; align-items: center; gap: 5px;
+  background: linear-gradient(135deg, hsl(48,95%,60%), hsl(38,95%,55%));
+  border-radius: var(--radius-pill);
+  padding: 5px 12px 5px 8px;
+  font-weight: 800;
+  font-size: 13px;
+  color: hsl(30, 70%, 25%);
+  box-shadow: 0 2px 8px hsla(48,80%,50%,0.35);
+}
+.coin-badge .coin-icon { font-size: 16px; }
+.settings-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--surface-card);
+  border: 1.5px solid var(--border-soft);
+  font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: all var(--dur-mid) var(--ease-bounce);
+  box-shadow: var(--shadow-soft);
+}
+.settings-btn:hover { transform: rotate(60deg) scale(1.1); background: var(--accent-lavender); }
+
+/* ─── DOG SELECTOR TABS ──────────────────────────────────── */
+.dog-tabs {
+  display: flex;
+  gap: var(--space-sm);
+  padding: 8px var(--space-md);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.dog-tabs::-webkit-scrollbar { display: none; }
+.dog-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px 6px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-card);
+  border: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-medium);
+  transition: all var(--dur-mid) var(--ease-bounce);
+  box-shadow: var(--shadow-soft);
+}
+.dog-tab .tab-emoji { font-size: 18px; }
+.dog-tab:hover     { transform: translateY(-2px); box-shadow: var(--shadow-card); }
+.dog-tab.active-pom    { background: var(--pom-light);   border-color: var(--pom-primary);   color: var(--pom-dark); }
+.dog-tab.active-shiba  { background: var(--shiba-light); border-color: var(--shiba-primary); color: var(--shiba-dark); }
+.dog-tab.active-corgi  { background: var(--corgi-light); border-color: var(--corgi-primary); color: var(--corgi-dark); }
+
+/* ─── STATS MINI BARS (top of scene) ─────────────────────── */
+.mini-stats-panel {
+  position: absolute;
+  top: 8px; left: 50%;
+  transform: translateX(-50%);
+  background: hsla(255,60%,98%,0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 10px 16px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  box-shadow: var(--shadow-card);
+  z-index: 20;
+  min-width: 200px;
+}
+.mini-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.mini-stat .stat-icon  { font-size: 16px; }
+.mini-stat .stat-bar   {
+  width: 32px; height: 5px;
+  background: var(--border-soft);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.mini-stat .stat-fill  {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.5s var(--ease-smooth);
+}
+.mini-stat .stat-val   { font-size: 9px; font-weight: 700; color: var(--text-medium); }
+
+/* Stat colors */
+.fill-health  { background: linear-gradient(90deg, var(--stat-green), hsl(162,60%,60%)); }
+.fill-happy   { background: linear-gradient(90deg, var(--accent-pink), hsl(350,80%,75%)); }
+.fill-hunger  { background: linear-gradient(90deg, var(--stat-orange), hsl(40,95%,65%)); }
+.fill-energy  { background: linear-gradient(90deg, var(--stat-blue), hsl(220,85%,70%)); }
+.fill-clean   { background: linear-gradient(90deg, var(--accent-mint), hsl(172,55%,65%)); }
+
+/* ─── PARTICLE SYSTEM ────────────────────────────────────── */
+.particle-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  overflow: hidden;
+}
+.particle {
+  position: absolute;
+  font-size: 18px;
+  pointer-events: none;
+  animation: particleFloat 1.2s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+/* ─── GLASS CARD ─────────────────────────────────────────── */
+.glass-card {
+  background: var(--surface-glass);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1.5px solid hsla(255, 60%, 90%, 0.50);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+/* ─── BUTTON SYSTEM ──────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px;
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all var(--dur-mid) var(--ease-bounce);
+  border: none;
+  white-space: nowrap;
+}
+.btn:active { transform: scale(0.96); }
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-lavender), var(--accent-pink));
+  color: white;
+  box-shadow: 0 4px 16px hsla(270, 60%, 60%, 0.40);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px hsla(270, 60%, 60%, 0.50);
+}
+.btn-secondary {
+  background: var(--surface-card);
+  border: 2px solid var(--border-soft);
+  color: var(--text-dark);
+  box-shadow: var(--shadow-soft);
+}
+.btn-secondary:hover { background: var(--surface-warm); transform: translateY(-2px); }
+.btn-gold {
+  background: linear-gradient(135deg, hsl(48,95%,60%), hsl(38,90%,55%));
+  color: hsl(30,70%,20%);
+  box-shadow: 0 4px 16px hsla(48,80%,50%,0.40);
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 24px hsla(48,80%,50%,0.50); }
+.btn-sm  { padding: 8px 16px; font-size: 12px; }
+.btn-lg  { padding: 16px 32px; font-size: 16px; }
+.btn-icon { width: 44px; height: 44px; padding: 0; border-radius: var(--radius-md); font-size: 22px; }
+
+/* ─── BADGE ──────────────────────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 11px; font-weight: 800;
+}
+.badge-pink    { background: hsl(340,80%,94%); color: hsl(340,70%,45%); }
+.badge-mint    { background: hsl(162,60%,90%); color: hsl(162,55%,35%); }
+.badge-lavender{ background: hsl(270,60%,92%); color: hsl(270,55%,40%); }
+.badge-gold    { background: hsl(48,90%,90%);  color: hsl(40,80%,30%); }
+
+/* ─── REACTION BUBBLE ─────────────────────────────────────── */
+.reaction-bubble {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius-pill) var(--radius-pill) var(--radius-pill) 0;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: var(--shadow-card);
+  animation: reactionPop 0.3s var(--ease-bounce) forwards, reactionFade 0.4s ease-out 1.4s forwards;
+  z-index: 60;
+}
+
+/* ─── NOTIFICATION TOAST ──────────────────────────────────── */
+.toast {
+  position: fixed;
+  top: 70px; left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  background: var(--text-dark);
+  color: white;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  font-size: 13px; font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 200;
+  transition: all var(--dur-mid) var(--ease-smooth);
+  white-space: nowrap;
+  box-shadow: var(--shadow-float);
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.toast.success { background: linear-gradient(135deg, var(--stat-green), hsl(152,55%,45%)); }
+.toast.warning { background: linear-gradient(135deg, var(--stat-orange), hsl(32,90%,55%)); }
+.toast.error   { background: linear-gradient(135deg, var(--stat-red), hsl(350,65%,55%)); }
+.toast.info    { background: linear-gradient(135deg, var(--accent-lavender), var(--accent-pink)); }
+
+/* ─── KEYFRAME ANIMATIONS ────────────────────────────────── */
+
+/* Sun */
+@keyframes sunPulse {
+  0%,100% { transform: scale(1); filter: drop-shadow(0 0 12px hsla(48,100%,70%,0.6)); }
+  50%      { transform: scale(1.08); filter: drop-shadow(0 0 20px hsla(48,100%,70%,0.9)); }
+}
+
+/* Floating name */
+@keyframes floatName {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+/* Dog idle */
+@keyframes dogIdle {
+  0%,100% { transform: translateY(0); }
+  40%      { transform: translateY(-3px); }
+  70%      { transform: translateY(-1px); }
+}
+
+/* Dog happy bounce */
+@keyframes dogHappy {
+  0%,100% { transform: translateY(0) scale(1); }
+  30%      { transform: translateY(-10px) scale(1.05); }
+  60%      { transform: translateY(-5px) scale(1.02); }
+}
+
+/* Eating */
+@keyframes dogEat {
+  0%,100% { transform: rotate(-3deg) scale(0.98); }
+  50%      { transform: rotate(3deg) scale(1.02); }
+}
+
+/* Sleeping */
+@keyframes dogSleep {
+  0%,100% { transform: scale(1); }
+  50%      { transform: scale(0.97); }
+}
+
+/* Sad */
+@keyframes dogSad {
+  0%,100% { transform: translateY(0); }
+  30%      { transform: translateY(2px); }
+}
+
+/* Excited */
+@keyframes dogExcited {
+  0%,100% { transform: translateY(0) rotate(-2deg); }
+  50%      { transform: translateY(-6px) rotate(2deg); }
+}
+
+/* Tail wags */
+@keyframes tailWagPom {
+  from { transform: rotate(-30deg) scale(1.1); }
+  to   { transform: rotate(30deg) scale(0.9); }
+}
+@keyframes tailWagShiba {
+  from { transform: rotate(-20deg); }
+  to   { transform: rotate(20deg); }
+}
+@keyframes tailWagCorgi {
+  from { transform: rotate(-35deg); }
+  to   { transform: rotate(35deg); }
+}
+
+/* Fluffy pom ring */
+@keyframes fluffPulse {
+  0%,100% { transform: scale(1); opacity: 0.7; }
+  50%      { transform: scale(1.06); opacity: 1; }
+}
+
+/* Particles */
+@keyframes particleFloat {
+  0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--px, 0), var(--py, -60px)) scale(0.4); opacity: 0; }
+}
+
+/* Reaction bubble */
+@keyframes reactionPop {
+  0%  { transform: translateX(-50%) scale(0); opacity: 0; }
+  70% { transform: translateX(-50%) scale(1.1); opacity: 1; }
+  100%{ transform: translateX(-50%) scale(1); opacity: 1; }
+}
+@keyframes reactionFade {
+  to { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+}
+
+/* Generic pop */
+@keyframes popIn {
+  0%  { transform: scale(0.6); opacity: 0; }
+  80% { transform: scale(1.05); }
+  100%{ transform: scale(1); opacity: 1; }
+}
+@keyframes popOut {
+  0%  { transform: scale(1); opacity: 1; }
+  100%{ transform: scale(0.6); opacity: 0; }
+}
+
+/* Shake */
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%  { transform: translateX(-5px) rotate(-2deg); }
+  40%  { transform: translateX(5px) rotate(2deg); }
+  60%  { transform: translateX(-3px); }
+  80%  { transform: translateX(3px); }
+}
+
+/* Slide up */
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+@keyframes slideDown {
+  from { transform: translateY(0); opacity: 1; }
+  to   { transform: translateY(30px); opacity: 0; }
+}
+
+/* Ripple */
+@keyframes ripple {
+  0%   { transform: scale(0); opacity: 0.6; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+/* Pulse ring */
+@keyframes pulseRing {
+  0%   { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* Rotate */
+@keyframes rotateSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ─── UTILITY ─────────────────────────────────────────────── */
+.flex        { display: flex; }
+.flex-col    { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center  { justify-content: center; }
+.gap-xs  { gap: var(--space-xs); }
+.gap-sm  { gap: var(--space-sm); }
+.gap-md  { gap: var(--space-md); }
+.gap-lg  { gap: var(--space-lg); }
+.p-sm    { padding: var(--space-sm); }
+.p-md    { padding: var(--space-md); }
+.p-lg    { padding: var(--space-lg); }
+.px-md   { padding-left: var(--space-md); padding-right: var(--space-md); }
+.py-sm   { padding-top: var(--space-sm); padding-bottom: var(--space-sm); }
+.mt-sm   { margin-top: var(--space-sm); }
+.mt-md   { margin-top: var(--space-md); }
+.mb-md   { margin-bottom: var(--space-md); }
+.w-full  { width: 100%; }
+.relative{ position: relative; }
+.absolute{ position: absolute; }
+.z-10    { z-index: 10; }
+.z-20    { z-index: 20; }
+.hidden  { display: none !important; }
+.pointer { cursor: pointer; }
+.no-select { user-select: none; -webkit-user-select: none; }
+.overflow-hidden { overflow: hidden; }
+.text-center { text-align: center; }
+
+/* ─── MEDIA QUERIES ──────────────────────────────────────── */
+@media (max-height: 700px) {
+  .scene { min-height: 260px; }
+  .house-body { min-height: 170px; }
+}
+@media (min-width: 480px) {
+  .game-wrapper {
+    border-left: 1px solid var(--border-soft);
+    border-right: 1px solid var(--border-soft);
+    box-shadow: 0 0 80px hsla(250,40%,30%,0.15);
+  }
+}

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Cún Vip – Game nuôi thú cưng siêu đáng yêu! Chăm sóc 3 chú chó Pomeranian, Shiba Inu và Corgi.">
+  <meta name="theme-color" content="#f9e4c8">
+  <title>🐾 Cún Vip – Virtual Pet Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/hud.css">
+  <link rel="stylesheet" href="css/modals.css">
+  <link rel="stylesheet" href="css/sprites.css">
+</head>
+<body>
+
+<div class="game-wrapper">
+
+  <!-- ═══ TOP BAR ═══════════════════════════════════════════ -->
+  <header class="top-bar">
+    <div class="game-title">
+      <span class="gradient-text-warm fw-900">🐾 Cún Vip</span>
+    </div>
+    <div class="coin-badge">
+      <span class="coin-icon">🪙</span>
+      <span id="coin-count">200</span>
+    </div>
+    <button class="settings-btn" title="Cài đặt" onclick="CunVip.UI.openOverlay('settings-overlay')">⚙️</button>
+  </header>
+
+  <!-- ═══ DOG TABS ══════════════════════════════════════════ -->
+  <div id="dog-tabs" class="dog-tabs"></div>
+
+  <!-- ═══ MAIN SCENE ════════════════════════════════════════ -->
+  <main class="scene" id="main-scene">
+
+    <!-- Mini stats panel (top of scene) -->
+    <div class="mini-stats-panel" id="mini-stats-panel">
+      <div class="mini-stat">
+        <div class="stat-icon">❤️</div>
+        <div class="stat-bar"><div id="fill-health"  class="stat-fill fill-health"  style="width:80%"></div></div>
+        <div class="stat-val" id="val-health">80%</div>
+      </div>
+      <div class="mini-stat">
+        <div class="stat-icon">😊</div>
+        <div class="stat-bar"><div id="fill-happy"   class="stat-fill fill-happy"   style="width:90%"></div></div>
+        <div class="stat-val" id="val-happy">90%</div>
+      </div>
+      <div class="mini-stat">
+        <div class="stat-icon">🍖</div>
+        <div class="stat-bar"><div id="fill-hunger"  class="stat-fill fill-hunger"  style="width:50%"></div></div>
+        <div class="stat-val" id="val-hunger">50%</div>
+      </div>
+      <div class="mini-stat">
+        <div class="stat-icon">⚡</div>
+        <div class="stat-bar"><div id="fill-energy"  class="stat-fill fill-energy"  style="width:70%"></div></div>
+        <div class="stat-val" id="val-energy">70%</div>
+      </div>
+      <div class="mini-stat">
+        <div class="stat-icon">🛁</div>
+        <div class="stat-bar"><div id="fill-clean"   class="stat-fill fill-clean"   style="width:100%"></div></div>
+        <div class="stat-val" id="val-clean">100%</div>
+      </div>
+    </div>
+
+    <!-- Ground & House -->
+    <div class="ground"></div>
+    <div class="house">
+      <div class="house-roof"></div>
+      <div class="house-body">
+        <div class="house-door"></div>
+      </div>
+    </div>
+
+    <!-- Dogs Container -->
+    <div class="dogs-container">
+
+      <!-- SLOT 0: Pomeranian -->
+      <div class="dog-slot" data-slot="0" data-breed="pomeranian" title="Tap để vuốt ve!">
+        <div class="dog-name-tag">
+          <span>Pommy</span>
+          <span class="lvl-badge">Lv0</span>
+        </div>
+        <div class="dog-character dog-sprite" id="dog-sprite-pomeranian">
+          <img src="assets/pom_idle.png"  class="sprite-frame active"  data-mood="idle"    alt="Pomeranian idle">
+          <img src="assets/pom_happy.png" class="sprite-frame"         data-mood="happy"   alt="Pomeranian happy">
+          <img src="assets/pom_sad.png"   class="sprite-frame"         data-mood="sad"     alt="Pomeranian sad">
+          <div class="dog-aura" id="aura-pomeranian"></div>
+        </div>
+      </div>
+
+      <!-- SLOT 1: Shiba Inu -->
+      <div class="dog-slot" data-slot="1" data-breed="shiba" title="Tap để vuốt ve!">
+        <div class="dog-name-tag">
+          <span>Shiba-chan</span>
+          <span class="lvl-badge">Lv0</span>
+        </div>
+        <div class="dog-character dog-sprite" id="dog-sprite-shiba">
+          <img src="assets/shiba_idle.png"  class="sprite-frame active" data-mood="idle"  alt="Shiba idle">
+          <img src="assets/shiba_happy.png" class="sprite-frame"        data-mood="happy" alt="Shiba happy">
+          <img src="assets/shiba_sad.png"   class="sprite-frame"        data-mood="sad"   alt="Shiba sad">
+          <div class="dog-aura" id="aura-shiba"></div>
+        </div>
+      </div>
+
+      <!-- SLOT 2: Corgi -->
+      <div class="dog-slot" data-slot="2" data-breed="corgi" title="Tap để vuốt ve!">
+        <div class="dog-name-tag">
+          <span>Corgi-boi</span>
+          <span class="lvl-badge">Lv0</span>
+        </div>
+        <div class="dog-character dog-sprite" id="dog-sprite-corgi">
+          <img src="assets/corgi_idle.png"  class="sprite-frame active" data-mood="idle"  alt="Corgi idle">
+          <img src="assets/corgi_happy.png" class="sprite-frame"        data-mood="happy" alt="Corgi happy">
+          <img src="assets/corgi_sad.png"   class="sprite-frame"        data-mood="sad"   alt="Corgi sad">
+          <div class="dog-aura" id="aura-corgi"></div>
+        </div>
+      </div>
+
+    </div><!-- /dogs-container -->
+
+    <!-- Particle Container -->
+    <div class="particle-container" id="particle-container"></div>
+
+  </main><!-- /scene -->
+
+  <!-- ═══ INFO STRIP (streak + quests) ══════════════════════ -->
+  <div style="padding:10px 16px 4px;display:flex;flex-direction:column;gap:8px">
+    <!-- Streak -->
+    <div class="streak-strip">
+      <div class="streak-flame">🔥</div>
+      <div class="streak-info">
+        <div style="display:flex;align-items:baseline;gap:4px">
+          <span class="streak-count" id="streak-count">1</span>
+          <span class="streak-label">ngày liên tiếp</span>
+        </div>
+        <div class="streak-days" id="streak-days"></div>
+      </div>
+    </div>
+    <!-- Quests -->
+    <div>
+      <div class="section-header">
+        <div class="section-title">📋 Nhiệm Vụ Hôm Nay</div>
+        <div class="section-action" onclick="CunVip.UI.openOverlay('quest-overlay')">Xem tất cả</div>
+      </div>
+      <div id="quest-container" style="display:flex;flex-direction:column;gap:6px"></div>
+    </div>
+  </div>
+
+  <!-- ═══ BOTTOM NAV ════════════════════════════════════════ -->
+  <nav class="bottom-nav">
+    <button class="nav-item" data-nav="feed" id="nav-feed">
+      <span class="nav-icon">🍖</span>
+      <span class="nav-label">Cho Ăn</span>
+    </button>
+    <button class="nav-item" data-nav="play" id="nav-play">
+      <span class="nav-icon">🎾</span>
+      <span class="nav-label">Chơi</span>
+    </button>
+    <button class="nav-item active" data-nav="interact" id="nav-interact">
+      <span class="nav-icon">🤝</span>
+      <span class="nav-label">Cưng Nựng</span>
+    </button>
+    <button class="nav-item" data-nav="shop" id="nav-shop">
+      <span class="nav-icon">🛍️</span>
+      <span class="nav-label">Shop</span>
+    </button>
+    <button class="nav-item" data-nav="stats" id="nav-stats">
+      <span class="nav-icon">📊</span>
+      <span class="nav-label">Status</span>
+    </button>
+  </nav>
+
+</div><!-- /game-wrapper -->
+
+<!-- ═══════════════════════════════════════════════════════════
+     OVERLAYS / MODALS
+     ═══════════════════════════════════════════════════════════ -->
+
+<!-- ── FEED SHEET ────────────────────────────────────────── -->
+<div class="overlay" id="feed-overlay">
+  <div class="bottom-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div class="sheet-title">🍖 Nhà Bếp Cute</div>
+      <div id="meal-counter"></div>
+      <button class="sheet-close" onclick="CunVip.UI.closeOverlay('feed-overlay');CunVip.Game.resetBowl()">✕</button>
+    </div>
+    <div class="sheet-content">
+      <div class="section-header" style="margin-bottom:10px">
+        <div class="section-title" style="font-size:14px">🥦 Chọn Nguyên Liệu (tối đa 5)</div>
+      </div>
+      <div id="ingredient-grid" class="food-grid"></div>
+      <div class="section-header" style="margin:12px 0 8px">
+        <div class="section-title" style="font-size:14px">🥣 Nồi Trộn</div>
+        <button onclick="CunVip.Game.resetBowl()" style="background:none;border:none;color:var(--text-light);font-size:12px;font-weight:700;cursor:pointer">Xoá</button>
+      </div>
+      <div class="mixing-bowl" id="mixing-bowl">
+        <div class="bowl-placeholder">Nhấn nguyên liệu để thêm vào nồi 🥣</div>
+      </div>
+      <div id="recipe-preview" style="display:none;margin-top:8px"></div>
+      <button onclick="CunVip.Game.cookAndFeed()"
+        style="width:100%;margin-top:14px;background:linear-gradient(135deg,var(--stat-orange),hsl(42,90%,62%));color:white;border:none;border-radius:999px;padding:15px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 4px 16px hsla(28,85%,58%,.4);transition:transform .1s"
+        onmousedown="this.style.transform='scale(0.97)'" onmouseup="this.style.transform=''">
+        🍖 Cho <span id="feed-dog-name-btn">Cún</span> ăn nào!
+      </button>
+      <div style="text-align:center;margin-top:8px;font-size:11px;color:var(--text-light)">Kết hợp nguyên liệu khác nhau để tạo công thức tốt nhất!</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PLAY SHEET ────────────────────────────────────────── -->
+<div class="overlay" id="play-overlay">
+  <div class="bottom-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div class="sheet-title">🎾 Sân Chơi</div>
+      <button class="sheet-close" onclick="CunVip.UI.closeOverlay('play-overlay')">✕</button>
+    </div>
+    <div class="sheet-content">
+      <div style="text-align:center;margin-bottom:16px">
+        <div id="play-dog-name" style="font-size:18px;font-weight:800">Cún của tôi 🐾</div>
+        <div style="font-size:13px;color:var(--text-medium)">⚡ Năng lượng: <strong id="play-dog-energy">70%</strong></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="glass-card" style="padding:16px;display:flex;align-items:center;gap:14px;cursor:pointer"
+          onclick="CunVip.Game.startMiniGame('fetch')">
+          <div style="font-size:40px">🎾</div>
+          <div style="flex:1">
+            <div style="font-size:15px;font-weight:800">Ném Bóng</div>
+            <div style="font-size:12px;color:var(--text-medium)">Ném & chó bắt bóng về! 30 giây</div>
+            <div style="margin-top:4px;display:flex;gap:6px">
+              <span class="badge badge-mint">+Hạnh Phúc</span>
+              <span class="badge badge-lavender">+Affection</span>
+            </div>
+          </div>
+          <div style="font-size:24px">▶️</div>
+        </div>
+
+        <div class="glass-card" style="padding:16px;display:flex;align-items:center;gap:14px;cursor:pointer"
+          onclick="CunVip.Game.startMiniGame('tug')">
+          <div style="font-size:40px">🪢</div>
+          <div style="flex:1">
+            <div style="font-size:15px;font-weight:800">Kéo Co</div>
+            <div style="font-size:12px;color:var(--text-medium)">Ai kéo hơn? Nhấn nhanh! 25 giây</div>
+            <div style="margin-top:4px;display:flex;gap:6px">
+              <span class="badge badge-pink">+Vui</span>
+              <span class="badge badge-mint">+Thể Lực</span>
+            </div>
+          </div>
+          <div style="font-size:24px">▶️</div>
+        </div>
+
+        <div class="glass-card" style="padding:16px;display:flex;align-items:center;gap:14px;cursor:pointer"
+          onclick="CunVip.Game.startMiniGame('agility')">
+          <div style="font-size:40px">🏁</div>
+          <div style="flex:1">
+            <div style="font-size:15px;font-weight:800">Vượt Chướng Ngại</div>
+            <div style="font-size:12px;color:var(--text-medium)">Nhảy đúng lúc! 20 giây</div>
+            <div style="margin-top:4px;display:flex;gap:6px">
+              <span class="badge badge-gold">+Kỹ Năng</span>
+              <span class="badge badge-mint">+Affection</span>
+            </div>
+          </div>
+          <div style="font-size:24px">▶️</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── MINI-GAME OVERLAY ──────────────────────────────────── -->
+<div class="overlay center-modal" id="minigame-overlay">
+  <div class="modal-dialog" style="max-width:420px;width:100%;margin:16px">
+    <div class="sheet-header" style="border-radius:var(--radius-xl) var(--radius-xl) 0 0">
+      <div class="sheet-title">🎮 Mini Game</div>
+      <button class="sheet-close" onclick="CunVip.Playground.stopCurrentGame();CunVip.UI.closeOverlay('minigame-overlay')">✕</button>
+    </div>
+    <div id="pg-game-area" style="background:var(--bg-cream);border-radius:0 0 var(--radius-xl) var(--radius-xl);overflow:hidden"></div>
+  </div>
+</div>
+
+<!-- ── INTERACT SHEET ─────────────────────────────────────── -->
+<div class="overlay" id="interact-overlay">
+  <div class="bottom-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div class="sheet-title">🤝 Cưng Nựng</div>
+      <button class="sheet-close" onclick="CunVip.UI.closeOverlay('interact-overlay')">✕</button>
+    </div>
+    <div class="sheet-content">
+      <div style="text-align:center;margin-bottom:14px">
+        <div id="interact-dog-name" style="font-size:18px;font-weight:800">Cún của tôi</div>
+        <div style="font-size:12px;color:var(--text-medium)">Tap vào chó ở màn hình chính để vuốt ve!</div>
+      </div>
+      <div class="quick-actions" style="flex-wrap:wrap;justify-content:center">
+        <div class="quick-btn qb-feed" onclick="CunVip.Game.handleQuickAction('belly');CunVip.UI.closeOverlay('interact-overlay')">
+          <div class="qb-icon">🐾</div>
+          <div class="qb-label">Nựng Bụng</div>
+        </div>
+        <div class="quick-btn qb-play" onclick="CunVip.Game.handleQuickAction('stroke');CunVip.UI.closeOverlay('interact-overlay')">
+          <div class="qb-icon">✋</div>
+          <div class="qb-label">Vuốt Lưng</div>
+        </div>
+        <div class="quick-btn qb-groom" onclick="CunVip.Game.handleQuickAction('groom');CunVip.UI.closeOverlay('interact-overlay')">
+          <div class="qb-icon">🛁</div>
+          <div class="qb-label">Tắm Cún</div>
+        </div>
+        <div class="quick-btn qb-sleep" onclick="CunVip.Game.handleQuickAction('sleep');CunVip.UI.closeOverlay('interact-overlay')">
+          <div class="qb-icon">💤</div>
+          <div class="qb-label">Ngủ Nghỉ</div>
+        </div>
+        <div class="quick-btn" style="border-color:var(--accent-pink)" onclick="CunVip.Game.handleQuickAction('callname');CunVip.UI.closeOverlay('interact-overlay')">
+          <div class="qb-icon">📣</div>
+          <div class="qb-label">Gọi Tên</div>
+        </div>
+        <div class="quick-btn" style="border-color:var(--accent-lavender)" onclick="CunVip.Game.openNameEdit(CunVip.Game.getActiveBreed())">
+          <div class="qb-icon">✏️</div>
+          <div class="qb-label">Đổi Tên</div>
+        </div>
+      </div>
+      <div style="margin-top:12px;padding:12px;background:hsl(270,60%,97%);border-radius:var(--radius-md);font-size:12px;color:var(--text-medium);text-align:center">
+        💡 Tip: Tap nhanh vào chó trên màn hình chính để xoa đầu<br>Kéo nhẹ để nựng bụng!
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── STATS SHEET ────────────────────────────────────────── -->
+<div class="overlay" id="stats-overlay">
+  <div class="bottom-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div class="sheet-title">📊 Chỉ Số & Thành Tích</div>
+      <button class="sheet-close" onclick="CunVip.UI.closeOverlay('stats-overlay')">✕</button>
+    </div>
+    <div class="sheet-content">
+      <!-- Stats tab switcher -->
+      <div style="display:flex;gap:6px;margin-bottom:12px">
+        <button onclick="this.parentElement.querySelectorAll('button').forEach(b=>b.style.background='var(--surface-warm)');this.style.background='var(--accent-lavender)';this.style.color='white';document.getElementById('stats-content').style.display='block';document.getElementById('achievements-content').style.display='none'"
+          style="flex:1;padding:9px;border-radius:var(--radius-md);border:1.5px solid var(--border-soft);background:var(--accent-lavender);color:white;font-weight:800;font-size:13px;cursor:pointer">
+          📊 Stats
+        </button>
+        <button onclick="this.parentElement.querySelectorAll('button').forEach(b=>{b.style.background='var(--surface-warm)';b.style.color='var(--text-dark)'});this.style.background='var(--accent-lavender)';this.style.color='white';document.getElementById('stats-content').style.display='none';document.getElementById('achievements-content').style.display='block'"
+          style="flex:1;padding:9px;border-radius:var(--radius-md);border:1.5px solid var(--border-soft);background:var(--surface-warm);font-weight:800;font-size:13px;cursor:pointer">
+          🏆 Thành Tích
+        </button>
+      </div>
+      <div id="stats-content"></div>
+      <div id="achievements-content" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SHOP SHEET ─────────────────────────────────────────── -->
+<div class="overlay" id="shop-overlay">
+  <div class="bottom-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div class="sheet-title">🛍️ Shop Cún Vip</div>
+      <button class="sheet-close" onclick="CunVip.UI.closeOverlay('shop-overlay')">✕</button>
+    </div>
+    <div class="sheet-content">
+      <!-- Category tabs -->
+      <div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;padding-bottom:2px;scrollbar-width:none">
+        <button class="shop-tab" data-tab="collars"     onclick="CunVip.Game.renderShopTab('collars')"     style="flex-shrink:0;padding:7px 14px;border-radius:999px;border:1.5px solid var(--border-soft);background:var(--accent-lavender);color:white;font-size:12px;font-weight:800;cursor:pointer">⭕ Vòng Cổ</button>
+        <button class="shop-tab" data-tab="accessories" onclick="CunVip.Game.renderShopTab('accessories')" style="flex-shrink:0;padding:7px 14px;border-radius:999px;border:1.5px solid var(--border-soft);background:var(--surface-warm);font-size:12px;font-weight:800;cursor:pointer">👑 Phụ Kiện</button>
+        <button class="shop-tab" data-tab="backgrounds" onclick="CunVip.Game.renderShopTab('backgrounds')" style="flex-shrink:0;padding:7px 14px;border-radius:999px;border:1.5px solid var(--border-soft);background:var(--surface-warm);font-size:12px;font-weight:800;cursor:pointer">🏡 Background</button>
+        <button class="shop-tab" data-tab="food_packs"  onclick="CunVip.Game.renderShopTab('food_packs')"  style="flex-shrink:0;padding:7px 14px;border-radius:999px;border:1.5px solid var(--border-soft);background:var(--surface-warm);font-size:12px;font-weight:800;cursor:pointer">🎁 Đặc Biệt</button>
+      </div>
+      <div id="shop-grid" class="shop-grid"></div>
+      <div style="margin-top:12px;text-align:center;font-size:11px;color:var(--text-light)">
+        🪙 Kiếm coin từ Daily Quest, Thành Tích và Mini-Games!
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── NAMING MODAL ───────────────────────────────────────── -->
+<div class="overlay center-modal" id="naming-overlay">
+  <div class="modal-dialog naming-modal">
+    <div class="modal-header">
+      <div class="modal-emoji" id="naming-dog-emoji">🐕</div>
+      <div class="modal-title">Đặt Tên Cún!</div>
+      <div class="modal-subtitle">Hãy chọn một cái tên thật cute nha~ 🐾</div>
+      <div style="margin-top:8px;display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap">
+        <span class="naming-breed-tag">🐾 <span id="naming-breed-tag">Pomeranian</span></span>
+        <span id="naming-cost-badge" style="display:none;background:hsl(48,90%,90%);color:hsl(40,80%,30%);border-radius:999px;padding:4px 12px;font-size:11px;font-weight:800"></span>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="name-input-wrap">
+        <input type="text" id="naming-dog-name-input" class="name-input"
+          placeholder="Nhập tên cún..." maxlength="16"
+          oninput="CunVip.UI.updateNameCount()">
+        <span class="name-char-count" id="naming-char-count">0/16</span>
+      </div>
+      <!-- Suggestion tabs -->
+      <div class="suggest-tabs">
+        <button class="suggest-tab active" onclick="this.parentElement.querySelectorAll('.suggest-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active');CunVip.UI.renderNameSuggestions(CunVip.BREEDS[CunVip.Game.getActiveBreed()], CunVip.Game.getActiveBreed(), 'cute')">🎀 Dễ Thương</button>
+        <button class="suggest-tab" onclick="this.parentElement.querySelectorAll('.suggest-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active');CunVip.UI.renderNameSuggestions(CunVip.BREEDS[CunVip.Game.getActiveBreed()], CunVip.Game.getActiveBreed(), 'breed')">🐾 Theo Giống</button>
+        <button class="suggest-tab" onclick="this.parentElement.querySelectorAll('.suggest-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active');CunVip.UI.renderNameSuggestions(CunVip.BREEDS[CunVip.Game.getActiveBreed()], CunVip.Game.getActiveBreed(), 'silly')">😂 Hài Hước</button>
+      </div>
+      <div id="naming-chip-container" class="suggest-chips"></div>
+      <div style="display:flex;justify-content:center;margin-top:8px">
+        <button class="btn-random" onclick="document.getElementById('naming-dog-name-input').value=CunVip.Naming.randomName(CunVip.Game.getActiveBreed());CunVip.UI.updateNameCount()">
+          <span class="dice">🎲</span> Gợi Ý Ngẫu Nhiên
+        </button>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button id="naming-save-btn" class="btn btn-primary btn-lg">
+        🐾 Xác Nhận Tên!
+      </button>
+      <button class="btn btn-secondary" onclick="CunVip.UI.closeOverlay('naming-overlay')">
+        Để Sau
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── QUEST OVERLAY ──────────────────────────────────────── -->
+<div class="overlay" id="quest-overlay">
+  <div class="bottom-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div class="sheet-title">📋 Nhiệm Vụ Hàng Ngày</div>
+      <button class="sheet-close" onclick="CunVip.UI.closeOverlay('quest-overlay')">✕</button>
+    </div>
+    <div class="sheet-content" id="quest-overlay-content">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+</div>
+
+<!-- ── SETTINGS OVERLAY ───────────────────────────────────── -->
+<div class="overlay" id="settings-overlay">
+  <div class="bottom-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div class="sheet-title">⚙️ Cài Đặt</div>
+      <button class="sheet-close" onclick="CunVip.UI.closeOverlay('settings-overlay')">✕</button>
+    </div>
+    <div class="sheet-content">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;background:var(--surface-warm);border-radius:var(--radius-md);border:1.5px solid var(--border-soft)">
+          <span style="font-weight:700">🔊 Âm Thanh</span>
+          <label style="position:relative;width:48px;height:26px">
+            <input type="checkbox" checked id="setting-sound" style="opacity:0;width:0;height:0">
+            <span onclick="this.parentElement.querySelector('input').click();this.style.background=this.parentElement.querySelector('input').checked?'var(--accent-lavender)':'var(--border-soft)'" style="position:absolute;inset:0;background:var(--accent-lavender);border-radius:999px;cursor:pointer;transition:.3s">
+              <span style="position:absolute;top:3px;left:3px;width:20px;height:20px;background:white;border-radius:50%;transition:.3s"></span>
+            </span>
+          </label>
+        </div>
+        <div style="padding:14px;background:var(--surface-warm);border-radius:var(--radius-md);border:1.5px solid var(--border-soft)">
+          <div style="font-weight:800;margin-bottom:8px">📊 Thống Kê</div>
+          <div style="font-size:13px;color:var(--text-medium)" id="settings-stats-info">Đang tải...</div>
+        </div>
+        <button onclick="if(confirm('Reset toàn bộ game? Không thể khôi phục!')){{localStorage.clear();location.reload();}}"
+          style="padding:12px;background:hsl(0,70%,95%);border:1.5px solid hsl(0,60%,80%);border-radius:var(--radius-md);font-weight:800;font-size:14px;color:hsl(0,60%,40%);cursor:pointer">
+          🗑️ Reset Game (Dev)
+        </button>
+        <div style="text-align:center;font-size:11px;color:var(--text-light);margin-top:4px">
+          Cún Vip v1.0 · Made with ❤️ by Antigravity
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SCRIPTS (order matters!) ══════════════════════════════ -->
+<script src="js/dogs.js"></script>
+<script src="js/save.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/naming.js"></script>
+<script src="js/achievements.js"></script>
+<script src="js/kitchen.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/interactions.js"></script>
+<script src="js/playground.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+
+<script>
+// ─── POST-INIT HOOKS ──────────────────────────────────────
+document.addEventListener('DOMContentLoaded', function() {
+  // Settings stats info
+  const settingsInfo = document.getElementById('settings-stats-info');
+  if (settingsInfo) {
+    setTimeout(() => {
+      const s = CunVip.Game.getState();
+      if (!s) return;
+      const totalMeals = Object.values(s.dogs).reduce((t,d)=>t+d.totalMeals,0);
+      const totalPlay  = Object.values(s.dogs).reduce((t,d)=>t+d.totalPlaySessions,0);
+      settingsInfo.innerHTML = `
+        🍖 Tổng bữa ăn: ${totalMeals}<br>
+        🎾 Tổng lần chơi: ${totalPlay}<br>
+        🔥 Streak: ${s.streakDays} ngày<br>
+        🪙 Coins: ${s.coins}<br>
+        📅 Ngày chơi: ${s.totalDays}
+      `;
+    }, 500);
+  }
+
+  // Wire name-input listener
+  const nameInput = document.getElementById('naming-dog-name-input');
+  if (nameInput) {
+    nameInput.addEventListener('input', () => CunVip.UI.updateNameCount());
+    nameInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('naming-save-btn')?.click();
+    });
+  }
+
+  // Quest overlay full view
+  document.getElementById('quest-overlay')?.addEventListener('click', e => {
+    if (e.currentTarget === e.target) CunVip.UI.closeOverlay('quest-overlay');
+  });
+
+  // Feed button label dynamic update
+  setInterval(() => {
+    const s = CunVip.Game && CunVip.Game.getState && CunVip.Game.getState();
+    if (!s) return;
+    const ab = CunVip.Game.getActiveBreed && CunVip.Game.getActiveBreed();
+    if (!ab) return;
+    // Update quest overlay if open
+    const qoc = document.getElementById('quest-overlay-content');
+    if (qoc && document.getElementById('quest-overlay').classList.contains('visible')) {
+      CunVip.UI.renderDailyQuests(s, qoc);
+    }
+  }, 5000);
+});
+</script>
+
+</body>
+</html>
